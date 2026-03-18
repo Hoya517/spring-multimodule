@@ -1,0 +1,41 @@
+### 사전 준비: member.http, product.http 를 먼저 실행하여 memberId, productId 변수를 설정하세요.
+
+### 1. 주문 생성 (totalPrice = price × quantity 자동 계산)
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "memberId": {{memberId}},
+  "productId": {{productId}},
+  "quantity": 2
+}
+
+> {%
+    client.global.set("orderId", response.body.data.id);
+    client.log("Created Order ID: " + response.body.data.id);
+    client.log("Total Price: " + response.body.data.totalPrice);
+%}
+
+###
+
+### 2. 주문 조회
+GET http://localhost:8080/orders/{{orderId}}
+
+###
+
+### 3. 존재하지 않는 멤버로 주문 생성 (404)
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "memberId": 9999,
+  "productId": {{productId}},
+  "quantity": 1
+}
+
+###
+
+### 4. 존재하지 않는 주문 조회 (404)
+GET http://localhost:8080/orders/9999
+
+###

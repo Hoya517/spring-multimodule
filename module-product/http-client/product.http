@@ -1,0 +1,25 @@
+### 1. 상품 생성
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "name": "노트북",
+  "price": 1500000
+}
+
+> {%
+    client.global.set("productId", response.body.data.id);
+    client.log("Created Product ID: " + response.body.data.id);
+%}
+
+###
+
+### 2. 상품 조회
+GET http://localhost:8080/products/{{productId}}
+
+###
+
+### 3. 존재하지 않는 상품 조회 (404)
+GET http://localhost:8080/products/9999
+
+###

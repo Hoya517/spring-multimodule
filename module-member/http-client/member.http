@@ -1,0 +1,25 @@
+### 1. 멤버 생성
+POST http://localhost:8080/members
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "hong@example.com"
+}
+
+> {%
+    client.global.set("memberId", response.body.data.id);
+    client.log("Created Member ID: " + response.body.data.id);
+%}
+
+###
+
+### 2. 멤버 조회
+GET http://localhost:8080/members/{{memberId}}
+
+###
+
+### 3. 존재하지 않는 멤버 조회 (404)
+GET http://localhost:8080/members/9999
+
+###

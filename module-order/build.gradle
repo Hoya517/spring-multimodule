@@ -1,3 +1,6 @@
 dependencies {
     implementation project(':module-common')
+    implementation project(':module-member')
+    implementation project(':module-product')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
 }

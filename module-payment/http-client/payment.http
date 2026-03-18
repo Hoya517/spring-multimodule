@@ -1,0 +1,37 @@
+### 사전 준비: order.http 를 먼저 실행하여 orderId 변수를 설정하세요.
+
+### 1. 결제 생성 (amount = order.totalPrice 자동 적용)
+POST http://localhost:8080/payments
+Content-Type: application/json
+
+{
+  "orderId": {{orderId}}
+}
+
+> {%
+    client.global.set("paymentId", response.body.data.id);
+    client.log("Created Payment ID: " + response.body.data.id);
+    client.log("Amount: " + response.body.data.amount);
+%}
+
+###
+
+### 2. 결제 조회
+GET http://localhost:8080/payments/{{paymentId}}
+
+###
+
+### 3. 존재하지 않는 주문으로 결제 생성 (404)
+POST http://localhost:8080/payments
+Content-Type: application/json
+
+{
+  "orderId": 9999
+}
+
+###
+
+### 4. 존재하지 않는 결제 조회 (404)
+GET http://localhost:8080/payments/9999
+
+###
