@@ -1,7 +1,8 @@
 package com.hoya.multimodule.product.controller;
 
 import com.hoya.multimodule.common.response.ApiResponse;
-import com.hoya.multimodule.product.domain.Product;
+import com.hoya.multimodule.product.dto.request.CreateProductRequest;
+import com.hoya.multimodule.product.dto.response.ProductResponse;
 import com.hoya.multimodule.product.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,15 +18,12 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Product>> getProduct(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<ProductResponse>> getProduct(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok(productService.findById(id)));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Product>> createProduct(@RequestBody CreateProductRequest request) {
-        Product product = productService.create(request.name(), request.price());
-        return ResponseEntity.ok(ApiResponse.ok(product));
+    public ResponseEntity<ApiResponse<ProductResponse>> createProduct(@RequestBody CreateProductRequest request) {
+        return ResponseEntity.ok(ApiResponse.ok(productService.create(request.name(), request.price())));
     }
-
-    public record CreateProductRequest(String name, long price) {}
 }

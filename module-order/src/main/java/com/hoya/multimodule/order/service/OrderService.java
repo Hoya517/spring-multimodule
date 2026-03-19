@@ -5,6 +5,7 @@ import com.hoya.multimodule.common.exception.ErrorCode;
 import com.hoya.multimodule.order.client.MemberClient;
 import com.hoya.multimodule.order.client.ProductClient;
 import com.hoya.multimodule.order.domain.Order;
+import com.hoya.multimodule.order.dto.response.OrderResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -24,15 +25,15 @@ public class OrderService {
         this.productClient = productClient;
     }
 
-    public Order findById(Long id) {
+    public OrderResponse findById(Long id) {
         Order order = store.get(id);
         if (order == null) {
             throw new BusinessException(ErrorCode.NOT_FOUND);
         }
-        return order;
+        return new OrderResponse(order.getId(), order.getMemberId(), order.getProductId(), order.getQuantity(), order.getTotalPrice());
     }
 
-    public Order create(Long memberId, Long productId, int quantity) {
+    public OrderResponse create(Long memberId, Long productId, int quantity) {
         memberClient.validateExists(memberId);
         long price = productClient.getPrice(productId);
 
@@ -40,6 +41,6 @@ public class OrderService {
         Long id = idGenerator.getAndIncrement();
         Order order = new Order(id, memberId, productId, quantity, totalPrice);
         store.put(id, order);
-        return order;
+        return new OrderResponse(order.getId(), order.getMemberId(), order.getProductId(), order.getQuantity(), order.getTotalPrice());
     }
 }

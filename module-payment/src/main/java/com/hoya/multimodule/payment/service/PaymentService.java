@@ -4,6 +4,7 @@ import com.hoya.multimodule.common.exception.BusinessException;
 import com.hoya.multimodule.common.exception.ErrorCode;
 import com.hoya.multimodule.payment.client.OrderClient;
 import com.hoya.multimodule.payment.domain.Payment;
+import com.hoya.multimodule.payment.dto.response.PaymentResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,19 +22,19 @@ public class PaymentService {
         this.orderClient = orderClient;
     }
 
-    public Payment findById(Long id) {
+    public PaymentResponse findById(Long id) {
         Payment payment = store.get(id);
         if (payment == null) {
             throw new BusinessException(ErrorCode.NOT_FOUND);
         }
-        return payment;
+        return new PaymentResponse(payment.getId(), payment.getOrderId(), payment.getAmount());
     }
 
-    public Payment create(Long orderId) {
+    public PaymentResponse create(Long orderId) {
         long totalPrice = orderClient.getTotalPrice(orderId);
         Long id = idGenerator.getAndIncrement();
         Payment payment = new Payment(id, orderId, totalPrice);
         store.put(id, payment);
-        return payment;
+        return new PaymentResponse(payment.getId(), payment.getOrderId(), payment.getAmount());
     }
 }
