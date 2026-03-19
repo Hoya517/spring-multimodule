@@ -1,5 +1,7 @@
-package com.hoya.multimodule.common.exception;
+package com.hoya.multimodule.product.exception;
 
+import com.hoya.multimodule.common.exception.BusinessException;
+import com.hoya.multimodule.common.exception.ErrorCode;
 import com.hoya.multimodule.common.response.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -10,9 +12,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiResponse<Void>> handleBusinessException(BusinessException e) {
-        ErrorCode errorCode = e.getErrorCode();
         return ResponseEntity
-                .status(errorCode.getStatus())
+                .status(e.getErrorCode().getStatus())
                 .body(ApiResponse.error(e.getMessage()));
     }
 
