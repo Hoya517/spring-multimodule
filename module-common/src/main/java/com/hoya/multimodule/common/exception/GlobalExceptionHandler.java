@@ -1,7 +1,5 @@
-package com.hoya.multimodule.exception;
+package com.hoya.multimodule.common.exception;
 
-import com.hoya.multimodule.common.exception.BusinessException;
-import com.hoya.multimodule.common.exception.ErrorCode;
 import com.hoya.multimodule.common.response.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

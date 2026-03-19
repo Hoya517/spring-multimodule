@@ -2,8 +2,7 @@ package com.hoya.multimodule.payment.service;
 
 import com.hoya.multimodule.common.exception.BusinessException;
 import com.hoya.multimodule.common.exception.ErrorCode;
-import com.hoya.multimodule.order.domain.Order;
-import com.hoya.multimodule.order.service.OrderService;
+import com.hoya.multimodule.payment.client.OrderClient;
 import com.hoya.multimodule.payment.domain.Payment;
 import org.springframework.stereotype.Service;
 
@@ -16,10 +15,10 @@ public class PaymentService {
     private final ConcurrentHashMap<Long, Payment> store = new ConcurrentHashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
-    private final OrderService orderService;
+    private final OrderClient orderClient;
 
-    public PaymentService(OrderService orderService) {
-        this.orderService = orderService;
+    public PaymentService(OrderClient orderClient) {
+        this.orderClient = orderClient;
     }
 
     public Payment findById(Long id) {
@@ -31,9 +30,9 @@ public class PaymentService {
     }
 
     public Payment create(Long orderId) {
-        Order order = orderService.findById(orderId);
+        long totalPrice = orderClient.getTotalPrice(orderId);
         Long id = idGenerator.getAndIncrement();
-        Payment payment = new Payment(id, orderId, order.getTotalPrice());
+        Payment payment = new Payment(id, orderId, totalPrice);
         store.put(id, payment);
         return payment;
     }

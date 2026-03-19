@@ -2,10 +2,9 @@ package com.hoya.multimodule.order.service;
 
 import com.hoya.multimodule.common.exception.BusinessException;
 import com.hoya.multimodule.common.exception.ErrorCode;
-import com.hoya.multimodule.member.service.MemberService;
+import com.hoya.multimodule.order.client.MemberClient;
+import com.hoya.multimodule.order.client.ProductClient;
 import com.hoya.multimodule.order.domain.Order;
-import com.hoya.multimodule.product.domain.Product;
-import com.hoya.multimodule.product.service.ProductService;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,12 +16,12 @@ public class OrderService {
     private final ConcurrentHashMap<Long, Order> store = new ConcurrentHashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
 
-    private final MemberService memberService;
-    private final ProductService productService;
+    private final MemberClient memberClient;
+    private final ProductClient productClient;
 
-    public OrderService(MemberService memberService, ProductService productService) {
-        this.memberService = memberService;
-        this.productService = productService;
+    public OrderService(MemberClient memberClient, ProductClient productClient) {
+        this.memberClient = memberClient;
+        this.productClient = productClient;
     }
 
     public Order findById(Long id) {
@@ -34,10 +33,10 @@ public class OrderService {
     }
 
     public Order create(Long memberId, Long productId, int quantity) {
-        memberService.findById(memberId);
-        Product product = productService.findById(productId);
+        memberClient.validateExists(memberId);
+        long price = productClient.getPrice(productId);
 
-        long totalPrice = product.getPrice() * quantity;
+        long totalPrice = price * quantity;
         Long id = idGenerator.getAndIncrement();
         Order order = new Order(id, memberId, productId, quantity, totalPrice);
         store.put(id, order);

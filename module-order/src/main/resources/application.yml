@@ -1,0 +1,12 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+
+module:
+  member:
+    url: http://localhost:8081
+  product:
+    url: http://localhost:8082

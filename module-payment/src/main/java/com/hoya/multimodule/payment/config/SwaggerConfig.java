@@ -1,4 +1,4 @@
-package com.hoya.multimodule.config;
+package com.hoya.multimodule.payment.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -12,8 +12,8 @@ public class SwaggerConfig {
     public OpenAPI openAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Spring Multi-Module API")
-                        .description("API documentation")
+                        .title("Payment API")
+                        .description("Payment service API documentation")
                         .version("v1.0.0"));
     }
 }
